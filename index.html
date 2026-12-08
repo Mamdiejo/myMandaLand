@@ -22,7 +22,7 @@
 
     <nav class="nav">
         <a href="#about">About</a>
-        <a href="#gallery">Art</a>
+        <a href="#shelf">Shelf</a>
         <a href="#projects">Projects</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to Morning theme">☀ Dawn</button>
     </nav>
@@ -30,35 +30,10 @@
     <main>  
         <section id="about" class="about-card">
             <h2>Welcome to myMandaLand!</h2>
-            <p>A quiet, forest-witchy corner of the web where whimsical vector illustrations meet thoughtful front-end code. 
-                Here I brew scalable SVG artwork, experiment with clean HTML and CSS, and then turn ideas into interactive spaces.</p>
+            <p>A quiet, forest-witchy corner of the web where custom SVG artwork meets thoughtful front-end code. 
+                Here I build responsive HTML emails, experiment with clean CSS layouts, and turn ideas into interactive spaces.</p>
         </section>
-        <section id="gallery" class="gallery-section">
-            <h2>Vector Illustrations</h2>
-            <div class="gallery-grid">
-                <article class="art-card">
-                    <div class="art-preview art-trio">
-                        <img src="images/potionBottle/pOtionbOttle_A.svg" alt="letter A floating in a potion bottle" />
-                        <img src="images/potionBottle/pOtionbOttle_B.svg" alt="letter B floating in a potion bottle" />
-                        <img src="images/potionBottle/pOtionbOttle_C.svg" alt="letter C floating in a potion bottle" />
-                    </div>
-                    <h3>Potion Bottle</h3>
-                    <p>26-letter illustrated SVG alphabet set</p>
-                </article>
-                <article class="art-card">
-                    <div class="art-preview">
-                    </div>
-                    <h3>Mushroom</h3>
-                    <p>Scalable SVG vector illustration</p>
-                </article>
-                <article class="art-card">
-                    <div class="art-preview">
-                    </div>
-                    <h3>Coming Soon!</h3>
-                    <p>Scalable SVG vector illustration</p>
-                </article>
-            </div>
-        </section>
+       
         <section id="projects" class="projects-section">
             <h2>In the Cauldron</h2>
             <div class="projects-grid">
@@ -97,13 +72,22 @@
                     <h3>Potion Bottle Alphabet</h3>
                     <p>A full A-Z collection of illustrated potion bottles packaged in scalable SVG and large-format vector files.</p>
                 </article>
+                <!-- BREWING NEXT PLACEHOLDER: Wrap this <article> in HTML comments to hide it, or remove the comment tags to show it -->
+                <article class="project-card project-placeholder">
+                    <div class="project-card-body">
+                        <span class="project-tag">In Progress</span>
+                        <h3>Brewing Next</h3>
+                        <p>A new interactive UI component is currently simmering in the cauldron. Check back soon to see what comes out of the smoke.</p>
+                    </div>
+                </article>
+                <!-- END BREWING NEXT PLACEHOLDER -->
             </div>
         </section>
 
             <!-- Curiosity Shelf -->
-        <section class="curiosity-section" aria-labelledby="shelf-heading">
+        <section id="shelf" class="curiosity-section" aria-labelledby="shelf-heading">
             <h2 id="shelf-heading">The Apothecary Shelf</h2>
-            <p class="shelf-subtitle">Select a bottle to select a bottle to inspect it's contents.</p>
+            <p class="shelf-subtitle">Select a bottle to inspect it's contents.</p>
 
             <!-- The Shelf Row -->
             <div class="potion-shelf" role="group" aria-label="Interactive potion bottles">
@@ -347,7 +331,7 @@
             <!-- The Lore Display Card -->
              <div class="lore-card" aria-live="polite">
                 <span class="lore-badge" id="lore-letter">Bottle A</span>
-                <h3 class="lore-title" id="lore-title">Elixier of Autonomy</h3>
+                <h3 class="lore-title" id="lore-title">Elixir of Autonomy</h3>
                 <p class="lore-text" id="lore-text">
                     Distilled from locked doors, quiet mornings, and zero unread notifications.
                 </p>
