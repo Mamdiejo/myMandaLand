@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aladin&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>myMandaLand</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="header"><h1 class="title">myMandaLand</h1>
+    <p class="tagline">"A Little Magic in the Machinery"</p>
+        
+        <div class="header-divider" aria-hidden="true">
+            <span>✦</span>
+        </div>
+
+    <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#gallery">Art</a>
+        <a href="#projects">Projects</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to Morning theme">☀ Dawn</button>
+    </nav>
+    </header>
+    <main>  
+        <section id="about" class="about-card">
+            <h2>Welcome to myMandaLand!</h2>
+            <p>A quiet, forest-witchy corner of the web where whimsical vector illustrations meet thoughtful front-end code. 
+                Here I brew scalable SVG artwork, experiment with clean HTML and CSS, and then turn ideas into interactive spaces.</p>
+        </section>
+        <section id="gallery" class="gallery-section">
+            <h2>Vector Illustrations</h2>
+            <div class="gallery-grid">
+                <article class="art-card">
+                    <div class="art-preview art-trio">
+                        <img src="images/potionBottle/pOtionbOttle_A.svg" alt="letter A floating in a potion bottle" />
+                        <img src="images/potionBottle/pOtionbOttle_B.svg" alt="letter B floating in a potion bottle" />
+                        <img src="images/potionBottle/pOtionbOttle_C.svg" alt="letter C floating in a potion bottle" />
+                    </div>
+                    <h3>Potion Bottle</h3>
+                    <p>26-letter illustrated SVG alphabet set</p>
+                </article>
+                <article class="art-card">
+                    <div class="art-preview">
+                    </div>
+                    <h3>Mushroom</h3>
+                    <p>Scalable SVG vector illustration</p>
+                </article>
+                <article class="art-card">
+                    <div class="art-preview">
+                    </div>
+                    <h3>Coming Soon!</h3>
+                    <p>Scalable SVG vector illustration</p>
+                </article>
+            </div>
+        </section>
+        <section id="projects" class="projects-section">
+            <h2>In the Cauldron</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-card-body">
+                        <span class="project-tag">HTML Email Production</span>
+                        <h3>Promotional Campaign - Winter Solstice</h3>
+                        <p>
+                            Responsive dark-mode promotional newsletter built with nested presentation tables, 
+                            Outlook VML/MSO conditional comments, and mobile column stacking.
+                        </p>
+                        <div class="project-links">
+                            <a href="email-apothecary/index.html" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                View Live Email
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-card-body">
+                        <span class="project-tag">HTML Email Production</span>
+                        <h3>Transactional Receipt - Order Confirmation</h3>
+                        <p>
+                            Itemized e-commerce order receipt featuring accessible data table headers,
+                            right-aligned currency columns, and a responsive 2-column shipping summary.
+                        </p>
+                        <div class="project-links">
+                            <a href="email-order-form/index.html" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                View Live Email
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <span class="project-tag">SVG Vector Set - Complete</span>
+                    <h3>Potion Bottle Alphabet</h3>
+                    <p>A full A-Z collection of illustrated potion bottles packaged in scalable SVG and large-format vector files.</p>
+                </article>
+            </div>
+        </section>
+
+            <!-- Curiosity Shelf -->
+        <section class="curiosity-section" aria-labelledby="shelf-heading">
+            <h2 id="shelf-heading">The Apothecary Shelf</h2>
+            <p class="shelf-subtitle">Select a bottle to select a bottle to inspect it's contents.</p>
+
+            <!-- The Shelf Row -->
+            <div class="potion-shelf" role="group" aria-label="Interactive potion bottles">
+
+                <button
+                    class="bottle-btn is-active"
+                    type="button"
+                    data-letter="A"
+                    data-title="Elixir of Autonomy"
+                    data-lore="Distilled from locked doors, quiet mornings, and zero unread notifications.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_A.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="B"
+                    data-title="Bottled Blue Ridge Mist"
+                    data-lore="Collected beside the creek just before sunrise while the rest of the world is still asleep.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_B.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="C"
+                    data-title="Tincture of Curious Calm"
+                    data-lore="One drop grants three uninterrupted hours of deep focus on a single creative rabbit hole.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_C.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="D"
+                    data-title="Dusk-to-Dawn Draught"
+                    data-lore="Shimmers deep indigo after sunset and turns warm apricot at first light--brewed for changing the whole mood of a room with a single tap.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_D.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="E"
+                    data-title="Elixir of Effortless Ease"
+                    data-lore="Dissolves the urge to rush or overcomplicate; reminds the drinker that good things are built one calm step at a time.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_E.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="F"
+                    data-title="Flask of Fierce Boundaries"
+                    data-lore="A protective ward disguised as herbal tea--quietly deflects unsolicited advice, artificial urgency, and other people's chaos.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_F.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="G"
+                    data-title="Glass-Leaf Garden Tonic"
+                    data-lore="Distilled from misted orchid roots, trailing vines, and morning sunbeams; encourages slow, stubborn growth even when conditions aren't perfect.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_G.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="H"
+                    data-title="Hidden-Harbor Tonic"
+                    data-lore="Creates a calm pocket of shelter in the middle of a busy week, accessible whenever you need five quiet minutes off the clock.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_H.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="I"
+                    data-title="Ink-and-Indigo Infusion"
+                    data-lore="Swirled with midnight starlight and quiet focus; best uncorked when sketching wild ideas or coaxing stubborn lines of code into place.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_I.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="J"
+                    data-title="Jasmine & Jo's Jinx-Breaker"
+                    data-lore="Steeped in night-blooming petals and a dash of stubborn optimism; clears away stubborn bugs, creative blocks, and bad moods in a single sip.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_J.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="K"
+                    data-title="Kitchen-Witch's Kettle Brew"
+                    data-lore="Simmered from toasted spices, quiet morning rituals, and the simple magic of making something comforting from scratch.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_K.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="L"
+                    data-title="Lavender & Lantern-Light Liqueur"
+                    data-lore="Distilled from twilight blooms and soft evening shadows; quiets the mind and turns down the volume on a long day.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_L.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="M"
+                    data-title="myMandaLand Reserve"
+                    data-lore="A pocket-sized sanctuary that fits inside any backpack, daydream, or quiet afternoon.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_M.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="N"
+                    data-title="Nook-and-Nest Elixir"
+                    data-lore="Distilled from soft blankets, warm mugs, and the deep relief of nowhere else to be; turns any corner into a sanctuary.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_N.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="O"
+                    data-title="Open-Horizon Infusion"
+                    data-lore="Uncorks with a breath of fresh mountain air and a hint of wanderlust--reminds the drinker that there is always another path worth exploring.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_O.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="P"
+                    data-title="Purr-and-Pause Elixir"
+                    data-lore="Distilled from slow blinks, sunbeam naps, and rhythmic purring; reminds the drinker that rest is a full-time requirement, not a luxury.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_P.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="Q"
+                    data-title="Quartz-and-Quirk Tonic"
+                    data-lore="Swirled with mountain crystal clarity and a spark of cleverness; untangles tricky problems and turns brain fog into bright ideas.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_Q.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="R"
+                    data-title="Rogue-Sprout & Rosemary Brew"
+                    data-lore="Bottled stubborn vitality from thriving cuttings and fragrant garden herbs--proof that you don't need permission to put down roots wherever you please.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_R.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="S"
+                    data-title="Starlight & Slate-Blue Serum"
+                    data-lore="Bottled midnight hush and dusty twilight skies; slows down racing thoughts and wraps the room in cool, unhurried calm.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_S.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="T"
+                    data-title="Trellis-and-Tendril Tonic"
+                    data-lore="Distilled from morning-glory vines, patient roots, and quiet persistence; encourages things to climb toward the light at their own unhurried pace.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_T.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="U"
+                    data-title="Under-the-Stars Infusion"
+                    data-lore="Bottled cool mountain night air and quiet wonder; clears away small worries by putting the whole sky back into perspective.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_U.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="V"
+                    data-title="Vagabond-Vista Tonic"
+                    data-lore="Bottled mountain ridge air and unmarked scenic overlooks; best uncorked when planning the next quiet escape.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_V.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="W"
+                    data-title="Whispering-Woods Ward"
+                    data-lore="Bottled pine shade and soft moss; filters out frantic energy and leaves behind nothing but calm, steady focus.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_W.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="X"
+                    data-title="Xeric-Moss & Xylem"
+                    data-lore="Steeped in resilient mountain lichen and deep-rooted timber; a reminder that you can thrive through dry spells and still stay green.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_X.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="Y"
+                    data-title="Yarrow & Yonder-Light Draught"
+                    data-lore="Steeped in wild mountain blossoms and soft twilight skies; mends frayed energy and points your curiosity toward whatever comes next.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_Y.svg');"></span>
+                </button>
+
+                <button
+                    class="bottle-btn"
+                    type="button"
+                    data-letter="Z"
+                    data-title="Zinnia & Zest-of-Wonder Tonic"
+                    data-lore="A bright, warm spark bottled at the very end of the shelf--reminds you that finishing one adventure is really just making room for the next.">
+                <span class="bottle-art" style="--bottle: url('images/potionBottle/pOtionbOttle_Z.svg');"></span>
+                </button>
+
+            </div>
+
+            <!-- The Lore Display Card -->
+             <div class="lore-card" aria-live="polite">
+                <span class="lore-badge" id="lore-letter">Bottle A</span>
+                <h3 class="lore-title" id="lore-title">Elixier of Autonomy</h3>
+                <p class="lore-text" id="lore-text">
+                    Distilled from locked doors, quiet mornings, and zero unread notifications.
+                </p>
+             </div>
+        </section> 
+
+    </main>
+    <footer class="footer">
+        <p>&copy; 2026 myMandaLand - Crafted with HTML, CSS &amp; a little magic.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Gems & Jams"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Gems & Jams"
+	}
+}
