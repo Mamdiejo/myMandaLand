@@ -1,0 +1,69 @@
+[
+    {
+        "id": "elixir-autonomy",
+        "name": "Elixir of Autonomy",
+        "bottle": "images/potionBottle/pOtionbOttle_A.svg",
+        "mood": "calm",
+        "time": "morning",
+        "scent": "herbal",
+        "price": 24,
+        "notes": "Rosemary, crisp mountain air, and quiet mornings.",
+        "description": "Distilled from locked doors, quiet mornings, and zero unread notifications."
+    },
+    {
+    "id": "blue-ridge-mist",
+    "name": "Bottled Blue Ridge Mist",
+    "bottle": "images/potionBottle/pOtionbOttle_B.svg",
+    "mood": "calm",
+    "time": "morning",
+    "scent": "earthy",
+    "price": 22,
+    "notes": "Creek moss, morning fog, and cedar.",
+    "description": "Collected beside the creek just before sunrise while the rest of the world is still asleep."
+  },
+  {
+    "id": "curious-calm",
+    "name": "Tincture of Curious Calm",
+    "bottle": "images/potionBottle/pOtionbOttle_C.svg",
+    "mood": "focus",
+    "time": "afternoon",
+    "scent": "citrus",
+    "price": 26,
+    "notes": "Sweet bergamot, white tea, and sunlit amber.",
+    "description": "One drop grants three uninterrupted hours of deep focus on a single creative rabbit hole."
+  },
+  {
+    "id": "dusk-to-dawn",
+    "name": "Dusk-to-Dawn Draught",
+    "bottle": "images/potionBottle/pOtionbOttle_D.svg",
+    "mood": "rest",
+    "time": "evening",
+    "scent": "floral",
+    "price": 28,
+    "notes": "Twilight lavender, vanilla bean, and warm apricot.",
+    "description": "Shimmers deep indigo after sunset and turns warm apricot at first light."
+  },
+  {
+    "id": "quartz-quirk",
+    "name": "Quartz-and-Quirk Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_Q.svg",
+    "mood": "focus",
+    "time": "afternoon",
+    "scent": "citrus",
+    "price": 25,
+    "notes": "Lemon verbena, crushed mint, and clear quartz.",
+    "description": "Swirled with mountain crystal clarity to untangle tricky problems and clear brain fog."
+  },
+  {
+    "id": "lavender-lantern",
+    "name": "Lavender & Lantern-Light Liqueur",
+    "bottle": "images/potionBottle/pOtionbOttle_L.svg",
+    "mood": "rest",
+    "time": "evening",
+    "scent": "floral",
+    "price": 27,
+    "notes": "Wild lavender, chamomile, and soft evening smoke.",
+    "description": "Distilled from twilight blooms and soft evening shadows to turn down the volume on a long day."
+  }
+]
+

@@ -43,3 +43,62 @@ bottleButtons.forEach((button) => {
     });
 });
 
+// === REMEDIES TOOL ===
+const statusEl = document.getElementById('remedy-builder-status');
+  const cardsEl = document.getElementById('remedy-cards');
+  let remediesData = [];
+
+  function createRemedyCard(remedy, index) {
+    const card = document.createElement('article');
+    card.className = 'remedy-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = remedy.title || remedy.name || `Remedy ${index + 1}`;
+    card.appendChild(heading);
+
+    const summaryText = remedy.description || remedy.notes || remedy.summary || '';
+    if (summaryText) {
+      const desc = document.createElement('p');
+      desc.textContent = summaryText;
+      card.appendChild(desc);
+    }
+
+    if (Array.isArray(remedy.ingredients) && remedy.ingredients.length > 0) {
+      const list = document.createElement('ul');
+      remedy.ingredients.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = typeof item === 'string' ? item : (item.name || JSON.stringify(item));
+        list.appendChild(li);
+      });
+      card.appendChild(list);
+    }
+
+    return card;
+  }
+
+  function renderRemedies(items) {
+    cardsEl.replaceChildren();
+    items.forEach((remedy, index) => {
+      cardsEl.appendChild(createRemedyCard(remedy, index));
+    });
+  }
+
+  async function loadRemedies() {
+    try {
+      const response = await fetch('./remedies.json', { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} (${response.statusText})`);
+      }
+
+      const data = await response.json();
+      remediesData = Array.isArray(data) ? data : (data.remedies ?? []);
+
+      statusEl.textContent = `Loaded ${remediesData.length} remedies from remedies.json.`;
+      renderRemedies(remediesData);
+    } catch (err) {
+      statusEl.textContent = `Could not load remedies.json: ${err.message}`;
+      console.error(err);
+    }
+  }
+
+  loadRemedies();
