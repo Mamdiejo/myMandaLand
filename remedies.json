@@ -43,6 +43,138 @@
     "notes": "Twilight lavender, vanilla bean, and warm apricot.",
     "description": "Shimmers deep indigo after sunset and turns warm apricot at first light."
   },
+    {
+    "id": "effortless-ease",
+    "name": "Elixir of Effortless Ease",
+    "bottle": "images/potionBottle/pOtionbOttle_E.svg",
+    "mood": "calm",
+    "time": "afternoon",
+    "scent": "herbal",
+    "price": 26,
+    "notes": "Chamomile blossom, sweet oatstraw, and soft sage.",
+    "description": "Dissolves the urge to rush or overcomplicate; reminds the drinker that good things are built one calm step at a time."
+  },
+    {
+    "id": "fierce-boundaries",
+    "name": "Flask of Fierce Boundaries",
+    "bottle": "images/potionBottle/pOtionbOttle_F.svg",
+    "mood": "calm",
+    "time": "morning",
+    "scent": "herbal",
+    "price": 28,
+    "notes": "Peppermint leaf, nettle, and black peppercorn.",
+    "description": "A protective ward disguised as herbal tea--quietly deflects unsolicited advice, artificial urgency, and other people's chaos."
+  },  
+  {
+    "id": "glass-leaf-tonic",
+    "name": "Glass-Leaf Garden Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_G.svg",
+    "mood": "calm",
+    "time": "morning",
+    "scent": "earthy",
+    "price": 25,
+    "notes": "Damp orchid root, crushed green vine, and warm conservatory glass.",
+    "description": "Distilled from misted orchid roots, trailing vines, and morning sunbeams; encourages slow, stubborn growth even when conditions aren't perfect."
+  },
+    {
+    "id": "hidden-harbor",
+    "name": "Hidden-Harbor Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_H.svg",
+    "mood": "calm",
+    "time": "afternoon",
+    "scent": "earthy",
+    "price": 25,
+    "notes": "Sea salt mist, weathered driftwood, and quiet cove moss.",
+    "description": "Creates a calm pocket of shelter in the middle of a busy week, accessible whenever you need five quiet minutes off the clock."
+  },
+    {
+    "id": "ink-and-indigo",
+    "name": "Ink-and-Indigo Infusion",
+    "bottle": "images/potionBottle/pOtionbOttle_I.svg",
+    "mood": "focus",
+    "time": "evening",
+    "scent": "herbal",
+    "price": 27,
+    "notes": "Crushed rosemary, star anise, and dark fountain ink.",
+    "description": "Swirled with midnight starlight and quiet focus; best uncorked when sketching wild ideas or coaxing stubborn lines of code into place."
+  },
+    {
+    "id": "jasmine-jo",
+    "name": "Jasmine & Jo's Jinx-Breaker",
+    "bottle": "images/potionBottle/pOtionbOttle_J.svg",
+    "mood": "focus",
+    "time": "evening",
+    "scent": "floral",
+    "price": 27,
+    "notes": "Night-blooming jasmine, sweet honeysuckle, and bright starlight.",
+    "description": "Steeped in night-blooming petals and a dash of stubborn optimism; clears away stubborn bugs, creative blocks, and bad moods in a single sip."
+  },
+    {
+    "id": "kitchen-witch-kettle",
+    "name": "Kitchen-Witch's Kettle Brew",
+    "bottle": "images/potionBottle/pOtionbOttle_K.svg",
+    "mood": "calm",
+    "time": "morning",
+    "scent": "herbal",
+    "price": 24,
+    "notes": "Toasted cinnamon bark, steeped rooibos, and warm clove.",
+    "description": "Simmered from toasted spices, quiet morning rituals, and simple magic of making something comforting from scratch."
+  },  
+    {
+    "id": "lavender-lantern",
+    "name": "Lavender & Lantern-Light Liqueur",
+    "bottle": "images/potionBottle/pOtionbOttle_L.svg",
+    "mood": "rest",
+    "time": "evening",
+    "scent": "floral",
+    "price": 27,
+    "notes": "Wild lavender, chamomile, and soft evening smoke.",
+    "description": "Distilled from twilight blooms and soft evening shadows to turn down the volume on a long day."
+  },
+    {
+    "id": "myMandaLand-reserve",
+    "name": "myMandaLand Reserve",
+    "bottle": "images/potionBottle/pOtionbOttle_M.svg",
+    "mood": "calm",
+    "time": "afternoon",
+    "scent": "earthy",
+    "price": 30,
+    "notes": "Pressed wildflowers, warm sun-dappled moss, and fresh sketchbook paper.",
+    "description": "A pocket-sized sanctuary that fits inside any backpack, daydream, or quiet afternoon."
+  },
+    {
+    "id": "nook-and-nest",
+    "name": "Nook-and-Nest Elixir",
+    "bottle": "images/potionBottle/pOtionbOttle_N.svg",
+    "mood": "rest",
+    "time": "evening",
+    "scent": "herbal",
+    "price": 25,
+    "notes": "Steamed chamomile, warm oat milk, and soft cedarwood.",
+    "description": "Distilled from soft blankets, warm mugs, and the deep relief of nowhere else to be; turns any corner into a sanctuary."
+  },
+    {
+    "id": "open-horizon",
+    "name": "Open-Horizon Infusion",
+    "bottle": "images/potionBottle/pOtionbOttle_O.svg",
+    "mood": "focus",
+    "time": "morning",
+    "scent": "citrus",
+    "price": 26,
+    "notes": "Crisp mountain pine, bright yuzu peel, and cool ridge mist.",
+    "description": "Uncorks with a breath of fresh mountain air and a hint of wanderlust--reminds the drinker that there is always another path worth exploring."
+  },
+    {
+    "id": "purr-and-pause",
+    "name": "Purr-and-Pause Elixir",
+    "bottle": "images/potionBottle/pOtionbOttle_P.svg",
+    "mood": "rest",
+    "time": "afternoon",
+    "scent": "herbal",
+    "price": 24,
+    "notes": "Sun-warmed catnip leaf, sweet chamomile, and soft vanilla cream.",
+    "description": "Distilled from slow blinks, sunbeam naps, and rhythmic purring; reminds the drinker that rest is a full-time requirement, not a luxury."
+  },
   {
     "id": "quartz-quirk",
     "name": "Quartz-and-Quirk Tonic",
@@ -54,16 +186,104 @@
     "notes": "Lemon verbena, crushed mint, and clear quartz.",
     "description": "Swirled with mountain crystal clarity to untangle tricky problems and clear brain fog."
   },
-  {
-    "id": "lavender-lantern",
-    "name": "Lavender & Lantern-Light Liqueur",
-    "bottle": "images/potionBottle/pOtionbOttle_L.svg",
+    {
+    "id": "rogue-and-sprout",
+    "name": "Rogue-Sprout & Rosemary Brew",
+    "bottle": "images/potionBottle/pOtionbOttle_R.svg",
+    "mood": "focus",
+    "time": "morning",
+    "scent": "herbal",
+    "price": 25,
+    "notes": "Fresh-snipped rosemary, damp potting soil, and crushed sage leaf.",
+    "description": "Bottled stubborn vitality from thriving cuttings and fragrant garden herbs--proof that you don't need permission to put down roots wherever you please."
+  },
+    {
+    "id": "starlight-and-slate",
+    "name": "Starlight & Slate-Blue Serum",
+    "bottle": "images/potionBottle/pOtionbOttle_S.svg",
     "mood": "rest",
     "time": "evening",
     "scent": "floral",
     "price": 27,
-    "notes": "Wild lavender, chamomile, and soft evening smoke.",
-    "description": "Distilled from twilight blooms and soft evening shadows to turn down the volume on a long day."
+    "notes": "Night-blooming iris, cool slate mist, and silver sage.",
+    "description": "Bottled midnight hush and dusty twilight skies; slows down racing thoughts and wraps the room in cool, unhurried calm."
+  },    
+    {
+    "id": "trellis-and-tendril",
+    "name": "Trellis-and-Tendril Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_T.svg",
+    "mood": "calm",
+    "time": "morning",
+    "scent": "earthy",
+    "price": 25,
+    "notes": "Morning-glory vine, damp garden trellis, and sunlit root.",
+    "description": "Distilled from morning-glory vines, patient roots, and quiet persistence; encourages things to climb toward the light at their own unhurried pace."
+  },
+    {
+    "id": "under-the-stars",
+    "name": "Under-the-Stars Infusion",
+    "bottle": "images/potionBottle/pOtionbOttle_U.svg",
+    "mood": "calm",
+    "time": "evening",
+    "scent": "earthy",
+    "price": 26,
+    "notes": "Cool mountain night air, crushed balsam needle, and crisp granite.",
+    "description": "Bottled cool mountain night air and quiet wonder; clears away small worries by putting the whole sky back into perspective."
+  },
+    {
+    "id": "vagabond-vista",
+    "name": "Vagabond-Vista Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_V.svg",
+    "mood": "focus",
+    "time": "afternoon",
+    "scent": "herbal",
+    "price": 26,
+    "notes": "Crisp mountain ridge air, crushed juniper berry, and sun-warmed cedar.",
+    "description": "Bottled mountain ridge air and unmarked scenic overlooks; best uncorked when planning the next quiet escape."
+  },
+    {
+    "id": "whispering-woods",
+    "name": "Whispering-Woods Ward",
+    "bottle": "images/potionBottle/pOtionbOttle_W.svg",
+    "mood": "calm",
+    "time": "afternoon",
+    "scent": "earthy",
+    "price": 25,
+    "notes": "Cool pine shade, plush forest moss, and quiet cedar.",
+    "description": "Bottled pine shade and soft moss; filters out frantic energy and leaves behind nothing but calm, steady focus."
+  },
+    {
+    "id": "xeric-moss",
+    "name": "Xeric-Moss & Xylem",
+    "bottle": "images/potionBottle/pOtionbOttle_X.svg",
+    "mood": "calm",
+    "time": "afternoon",
+    "scent": "earthy",
+    "price": 26,
+    "notes": "Sun-baked mountain lichen, deep-rooted cedarwood, and dry pine needle.",
+    "description": "Steeped in resilient mountain lichen and deep-rooted timber; a reminder that you can thrive through dry spells and still stay green."
+  },
+    {
+    "id": "yarrow-and-yonder",
+    "name": "Yarrow & Yonder-Light Draught",
+    "bottle": "images/potionBottle/pOtionbOttle_Y.svg",
+    "mood": "focus",
+    "time": "evening",
+    "scent": "floral",
+    "price": 27,
+    "notes": "Wild mountain yarrow, twilight heather, and crisp evening air.",
+    "description": "Steeped in wild mountain blossoms and soft twilight skies; mends frayed energy and points your curiosity toward whatever comes next."
+  },
+    {
+    "id": "zinnia-and-zest",
+    "name": "Zinnia & Zest-of-Wonder Tonic",
+    "bottle": "images/potionBottle/pOtionbOttle_Z.svg",
+    "mood": "focus",
+    "time": "morning",
+    "scent": "citrus",
+    "price": 28,
+    "notes": "Sun-ripened blood orange zest, bright zinnia petal, and sparkling ginger.",
+    "description": "A bright, warm spark bottled at the very end of the shelf--reminds you that finishing one adventure is really just making room for the next."
   }
 ]
 

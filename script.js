@@ -93,8 +93,8 @@ const statusEl = document.getElementById('remedy-builder-status');
       const data = await response.json();
       remediesData = Array.isArray(data) ? data : (data.remedies ?? []);
 
-      statusEl.textContent = `Loaded ${remediesData.length} remedies from remedies.json.`;
-      renderRemedies(remediesData);
+      //statusEl.textContent = `Loaded ${remediesData.length} remedies from remedies.json.`;
+      //renderRemedies(remediesData);
     } catch (err) {
       statusEl.textContent = `Could not load remedies.json: ${err.message}`;
       console.error(err);

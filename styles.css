@@ -217,6 +217,12 @@ h1 {
     background: linear-gradient(270deg, transparent, rgba(233, 203, 122, 0.6));
 }
 
+.section-divider {
+    margin: -1.5rem auto 3rem auto;
+    max-width: 240px;
+    opacity: 0.65;
+}
+
 
 .nav {
     display: flex;
@@ -473,17 +479,22 @@ h1 {
 
 .remedy-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+}
+
+.remedy-grid:empty,
+.remedy-grid:has(> .remedy-empty-prompt) {
+    display: none;
 }
 
 .remedy-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.35rem 1.5rem;
-    border-radius: 14px;
+    gap: 0.4rem;
+    padding: 1.9rem 1rem;
+    border-radius: 12px;
     border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     background: color-mix(in srgb, currentColor 5%, transparent);
     backdrop-filter: blur(6px);
@@ -498,23 +509,23 @@ h1 {
 
 .remedy-card h3 {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1rem;
     letter-spacing: 0.02em;
     color: var(--buttercream);
 }
 
 .remedy-card p {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 0.85rem;
+    line-height: 1.45;
     opacity: 0.9;
 }
 
 .remedy-card ul {
-    margin: 0.35rem 0 0;
-    padding-left: 1.15rem;
-    font-size: 0.88rem;
-    line-height: 1.5;
+    margin: 0.2rem 0 0;
+    padding-left: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
     opacity: 0.85;
 }
 
@@ -525,8 +536,8 @@ h1 {
 }
 
 .remedy-bottle {
-    width: 96px;
-    height: 96px;
+    width: clamp(56px, 16vw, 96px);
+    height: clamp(56px, 16vw, 96px);
     object-fit: contain;
     align-self: center;
     filter: invert(88%) sepia(12%) saturate(450%) hue-rotate(215deg) brightness(98%)
@@ -545,7 +556,8 @@ h1 {
 }
 
 [data-theme="mist"] .remedy-card:hover .remedy-bottle {
-    filter: drop-shadow(0 0 8px rgba(255, 246, 238, 0.95))
+    filter: invert(32%) sepia(42%) saturate(950%) hue-rotate(335deg) brightness(92%)
+            drop-shadow(0 0 8px rgba(255, 246, 238, 0.95))
             drop-shadow(0 0 14px rgba(158, 78, 51, 0.45));
 }
 
@@ -556,7 +568,9 @@ h1 {
 
 .remedy-add-btn,
 .quiz-option,
+.quiz-back,
 .quiz-reset,
+.quiz-results-btn,
 .bag-checkout-btn {
     cursor: pointer;
     border-radius: 8px;
@@ -566,6 +580,19 @@ h1 {
     font: inherit; 
     padding: 0.45rem 0.75rem;
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-results-btn {
+    border-color: var(--buttercream);
+    color: var(--buttercream);
+    background: color-mix(in srgb, var(--buttercream) 14%, transparent);
+}
+
+.quiz-nav {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 0.5rem;
 }
 
 .quiz-option.is-selected {
@@ -580,21 +607,29 @@ h1 {
 .remedy-quiz {
     display: grid;
     gap: 0.9rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.85rem;
     padding: 1.1rem 1.25rem;
     border-radius: 14px;
     border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     background: color-mix(in srgb, currentColor 4%, transparent);
 }
 
+.quiz-progress {
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
 .remedy-quiz fieldset {
     border: 0;
-    padding: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    padding: 1rem 0;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
+    justify-content: center;
 }
 
 .remedy-quiz legend {
@@ -605,11 +640,37 @@ h1 {
 }
 
 .apothecary-bag {
-    margin-top: 1.75rem;
+    text-align: center;
+    margin-top: 0.5rem;
     padding: 1.25rem 1.5rem;
     border-radius: 14px;
     border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.apothecary-bag ul {
+    list-style: none;
+    padding: 0;
+}
+
+.apothecary-bag li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+}
+
+.bag-revealed-message {
+    margin: 0.75rem auto 0;
+    padding: 0.85rem 1rem;
+    max-width: 44ch;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--buttercream, currentColor) 38%, transparent);
+    background: color-mix(in srgb, var(--buttercream, currentColor) 10%, transparent);
+    font-style: italic;
+    line-height: 1.55;
+    animation: blendReveal 0.35s ease-out;
 }
 
 .remedy-card.is-top-match {
@@ -647,7 +708,7 @@ h1 {
 .curiosity-section h2 {
     font-family: var(--font-title);
     color: var(--buttercream);
-    font-size: clamp(1.85rem, 4vw, 2,5rem);
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
     font-weight: 400;
     letter-spacing: 0.03rem;
     margin-bottom: 0.5rem;
@@ -703,7 +764,7 @@ h1 {
     transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-/* Matches your existing Dusk-mode SVG ink inversion! */
+/* Matches existing Dusk-mode SVG ink inversion! */
 .bottle-art {
     display: block;
     width: 95px;
@@ -829,6 +890,17 @@ footer {
 @keyframes driftSlow {
     0% {opacity: 0.2; transform: translate(0, 0) scale(0.9); }
     100% {opacity: 0.75; transform: translate(-10px, -12px) scale(1.15); }
+}
+
+@keyframes blendReveal {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (max-width: 600px) {

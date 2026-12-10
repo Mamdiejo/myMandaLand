@@ -38,10 +38,12 @@ const MOOD_ACCENTS = {
 const builderEl = document.getElementById('remedy-builder');
 const remedyStatusEl = document.getElementById('remedy-builder-status');
 const remedyCardsEl = document.getElementById('remedy-cards');
+const CURRENCY = '✦';
 
 const state = {
   remedies: [],
   answers: { mood: null, time: null, scent: null },
+  stepIndex: 0,
   cart: []
 };
 
@@ -87,38 +89,64 @@ function updateQty(remedyId, delta) {
 }
 
 function renderQuiz() {
-  if (!builderEl || !cardsEl) return;
+  if (!builderEl || !remedyCardsEl) return;
   if (!quizEl) {
     quizEl = document.createElement('div');
     quizEl.className = 'remedy-quiz';
-    builderEl.insertBefore(quizEl, cardsEl);
+    builderEl.insertBefore(quizEl, remedyCardsEl);
   }
   quizEl.innerHTML = '';
 
-  QUIZ_STEPS.forEach((step) => {
-    const fs = document.createElement('fieldset');
-    const legend = document.createElement('legend');
-    legend.textContent = step.prompt;
-    fs.appendChild(legend);
+  const step = QUIZ_STEPS[state.stepIndex];
 
-    step.options.forEach((opt) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'quiz-option';
-      const selected = state.answers[step.id] === opt.value;
-      if (selected) btn.classList.add('is-selected');
-      btn.setAttribute('aria-pressed', String(selected));
-      btn.textContent = opt.label;
-      btn.addEventListener('click', () => {
-        state.answers[step.id] = selected ? null : opt.value;
-        setStatus(`Updated ${step.id} selection.`);
-        renderAll();
-      });
-      fs.appendChild(btn);
+  // Progress indicator (e.g., "Step 1 of 3")
+  const progress = document.createElement('p');
+  progress.className = 'quiz-progress';
+  progress.textContent = `Step ${state.stepIndex + 1} of ${QUIZ_STEPS.length}`;
+  quizEl.appendChild(progress);
+
+  // Render only the current question
+  const fs = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = step.prompt;
+  fs.appendChild(legend);
+
+  step.options.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-option';
+    const selected = state.answers[step.id] === opt.value;
+    if (selected) btn.classList.add('is-selected');
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.textContent = opt.label;
+    btn.addEventListener('click', () => {
+      state.answers[step.id] = selected ? null : opt.value;
+      // Advance to the next question when an option is selected
+      if (!selected && state.stepIndex < QUIZ_STEPS.length - 1) {
+        state.stepIndex += 1;
+      }
+      renderAll();
     });
-
-    quizEl.appendChild(fs);
+    fs.appendChild(btn);
   });
+
+  quizEl.appendChild(fs);
+
+  // Navigation row: Back + Reset Quiz
+  const nav = document.createElement('div');
+  nav.className = 'quiz-nav';
+
+  if (state.stepIndex > 0) {
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'quiz-back';
+    backBtn.textContent = '← Back';
+    backBtn.addEventListener('click', () => {
+      state.stepIndex -= 1;
+      renderAll();
+    });
+    nav.appendChild(backBtn);
+  }
 
   const resetBtn = document.createElement('button');
   resetBtn.type = 'button';
@@ -126,10 +154,29 @@ function renderQuiz() {
   resetBtn.textContent = 'Reset Quiz';
   resetBtn.addEventListener('click', () => {
     state.answers = { mood: null, time: null, scent: null };
-    setStatus('Quiz reset.');
+    state.stepIndex = 0;
     renderAll();
   });
-  quizEl.appendChild(resetBtn);
+  nav.appendChild(resetBtn);
+
+const isFinalStepDone =
+    state.stepIndex === QUIZ_STEPS.length - 1 && Boolean(state.answers[step.id]);
+
+  if (isFinalStepDone) {
+    const seeResultsBtn = document.createElement('button');
+    seeResultsBtn.type = 'button';
+    seeResultsBtn.className = 'quiz-results-btn';
+    seeResultsBtn.textContent = 'See Results ↓';
+    seeResultsBtn.addEventListener('click', () => {
+      remedyCardsEl.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+    nav.appendChild(seeResultsBtn);
+  }
+
+  quizEl.appendChild(nav);
 }
 
 function renderCards() {
@@ -137,9 +184,18 @@ function renderCards() {
   cardsEl.innerHTML = '';
 
   const hasAnswers = Object.values(state.answers).some(Boolean);
-  const ranked = getRankedRemedies();
 
-  ranked.forEach((remedy, i) => {
+  if (!hasAnswers) {
+    const prompt = document.createElement('p');
+    prompt.className = 'remedy-empty-prompt';
+    prompt.textContent = '';
+    remedyCardsEl.appendChild(prompt);
+    return;
+  }
+
+const topMatches = getRankedRemedies().slice(0, 4);
+
+  topMatches.forEach((remedy, i) => { 
     const isTop = hasAnswers && i === 0 && scoreRemedy(remedy) > 0;
     const card = document.createElement('article');
     card.className = isTop ? 'remedy-card remedy-card--top' : 'remedy-card';
@@ -155,7 +211,7 @@ function renderCards() {
 
     const meta = document.createElement('p');
     meta.className = 'remedy-meta';
-    meta.textContent = `${remedy.mood} · ${remedy.time} · ${remedy.scent} · $${remedy.price}`;
+    meta.textContent = `${remedy.mood} · ${remedy.time} · ${remedy.scent} · ${CURRENCY} ${remedy.price}`;
 
     const desc = document.createElement('p');
     desc.textContent = remedy.description;
@@ -168,7 +224,7 @@ function renderCards() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'remedy-add-btn';
-    btn.textContent = `Add to Bag — $${remedy.price}`;
+    btn.textContent = `Add to Bag — ${CURRENCY} ${remedy.price}`;
     btn.addEventListener('click', () => addToCart(remedy.id));
 
     card.append(img, h3, meta, desc, list, btn);
@@ -176,7 +232,26 @@ function renderCards() {
   });
 }
 
-function renderBag() {
+const MOOD_PHRASES = {
+  calm: 'a quiet, grounded spirit',
+  focus: 'a clear, curious mind',
+  rest: 'soft, unhurried rest'
+};
+
+const TIME_PHRASES = {
+  morning: 'the first light of morning',
+  afternoon: 'a gentle midday drift',
+  evening: 'twilight and quiet stars'
+};
+
+const SCENT_PHRASES = {
+  herbal: 'crisp garden herbs',
+  earthy: 'deep moss and ancient woods',
+  citrus: 'sun-warmed citrus peel',
+  floral: 'velvet twilight blooms'
+};
+
+function renderBag(revealedMessage = '') {
   if (!builderEl) return;
   if (!bagEl) {
     bagEl = document.createElement('aside');
@@ -192,7 +267,8 @@ function renderBag() {
 
   if (state.cart.length === 0) {
     const p = document.createElement('p');
-    p.textContent = 'Your bag is empty.';
+    p.className = revealedMessage ? 'bag-revealed-message' : '';
+    p.textContent = revealedMessage || 'Your bag is empty.';
     bagEl.appendChild(p);
     return;
   }
@@ -203,7 +279,7 @@ function renderBag() {
   state.cart.forEach(({ remedy, qty }) => {
     subtotal += remedy.price * qty;
     const li = document.createElement('li');
-    li.textContent = `${remedy.name} × ${qty} ($${remedy.price * qty}) `;
+    li.textContent = `${remedy.name} × ${qty} (${CURRENCY} ${remedy.price * qty}) `;
 
     const dec = document.createElement('button');
     dec.type = 'button';
@@ -219,18 +295,24 @@ function renderBag() {
     ul.appendChild(li);
   });
 
-  const total = document.createElement('p');
-  total.textContent = `Subtotal: $${subtotal}`;
+const total = document.createElement('p');
+  total.textContent = `Subtotal: ${CURRENCY} ${subtotal}`;
 
   const checkout = document.createElement('button');
   checkout.type = 'button';
   checkout.className = 'bag-checkout-btn';
-  checkout.textContent = 'Complete Demo Order';
-  checkout.addEventListener('click', () => {
+  checkout.textContent = 'Reveal Your Blended Elixir ✦';
+
+checkout.addEventListener('click', () => {
     const items = state.cart.map((x) => `${x.qty}× ${x.remedy.name}`).join(', ');
-    setStatus(`Demo order complete: ${items} ($${subtotal}).`);
+    const moodText = MOOD_PHRASES[state.answers.mood] || 'your own quiet magic';
+    const timeText = TIME_PHRASES[state.answers.time] || 'any hour you choose';
+    const scentText = SCENT_PHRASES[state.answers.scent] || 'hand-picked botanicals';
+
+    const message = `✦ Your Custom Blend (${CURRENCY} ${subtotal}): Distilled for ${moodText}, steeped for ${timeText}, and finished with notes of ${scentText}. Infused with ${items}.`;
+
     state.cart = [];
-    renderBag();
+    renderBag(message);
   });
 
   bagEl.append(ul, total, checkout);
@@ -243,12 +325,12 @@ function renderAll() {
 }
 
 async function init() {
-  setStatus('Loading remedies…');
+  //setStatus('Loading remedies…');
   try {
     const res = await fetch('remedies.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.remedies = await res.json();
-    setStatus(`Loaded ${state.remedies.length} remedies.`);
+    //setStatus(`Loaded ${state.remedies.length} remedies.`);
     renderAll();
   } catch (err) {
     setStatus(`Failed to load remedies.json (${err.message}).`);
