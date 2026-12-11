@@ -13,11 +13,11 @@ function applyTheme(theme) {
     }
 }
 
-// 1. Load saved theme on page open (defaults to Twilight Dusk)
+//  Load saved theme on page open (defaults to Twilight Dusk)
 const savedTheme = localStorage.getItem("mymandaland-theme");
 applyTheme(savedTheme);
 
-// 2. Flip themes when the button is clicked
+//  Flip themes when the button is clicked
 themeToggle.addEventListener("click", () => {
     const isMist = root.getAttribute("data-theme") === "mist";
     const nextTheme = isMist ? "dusk" : "mist";
@@ -45,10 +45,10 @@ bottleButtons.forEach((button) => {
 
 // === REMEDIES TOOL ===
 const statusEl = document.getElementById('remedy-builder-status');
-  const cardsEl = document.getElementById('remedy-cards');
-  let remediesData = [];
+const cardsEl = document.getElementById('remedy-cards');
+let remediesData = [];
 
-  function createRemedyCard(remedy, index) {
+function createRemedyCard(remedy, index) {
     const card = document.createElement('article');
     card.className = 'remedy-card';
 
@@ -58,47 +58,44 @@ const statusEl = document.getElementById('remedy-builder-status');
 
     const summaryText = remedy.description || remedy.notes || remedy.summary || '';
     if (summaryText) {
-      const desc = document.createElement('p');
-      desc.textContent = summaryText;
-      card.appendChild(desc);
+        const desc = document.createElement('p');
+        desc.textContent = summaryText;
+        card.appendChild(desc);
     }
 
     if (Array.isArray(remedy.ingredients) && remedy.ingredients.length > 0) {
-      const list = document.createElement('ul');
-      remedy.ingredients.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = typeof item === 'string' ? item : (item.name || JSON.stringify(item));
-        list.appendChild(li);
-      });
-      card.appendChild(list);
+        const list = document.createElement('ul');
+        remedy.ingredients.forEach((item) => {
+            const li = document.createElement('li');
+            li.textContent = typeof item === 'string' ? item : (item.name || JSON.stringify(item));
+            list.appendChild(li);
+        });
+        card.appendChild(list);
     }
 
     return card;
-  }
+}
 
-  function renderRemedies(items) {
+function renderRemedies(items) {
     cardsEl.replaceChildren();
     items.forEach((remedy, index) => {
-      cardsEl.appendChild(createRemedyCard(remedy, index));
+        cardsEl.appendChild(createRemedyCard(remedy, index));
     });
-  }
+}
 
-  async function loadRemedies() {
+async function loadRemedies() {
     try {
-      const response = await fetch('./remedies.json', { cache: 'no-store' });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} (${response.statusText})`);
-      }
+        const response = await fetch('./remedies.json', { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status} (${response.statusText})`);
+        }
 
-      const data = await response.json();
-      remediesData = Array.isArray(data) ? data : (data.remedies ?? []);
-
-      //statusEl.textContent = `Loaded ${remediesData.length} remedies from remedies.json.`;
-      //renderRemedies(remediesData);
+        const data = await response.json();
+        remediesData = Array.isArray(data) ? data : (data.remedies ?? []);
     } catch (err) {
-      statusEl.textContent = `Could not load remedies.json: ${err.message}`;
-      console.error(err);
+        statusEl.textContent = `Could not load remedies.json: ${err.message}`;
+        console.error(err);
     }
-  }
+}
 
-  loadRemedies();
+loadRemedies();

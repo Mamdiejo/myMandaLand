@@ -351,9 +351,9 @@ h1 {
     overflow: hidden;
 }
 
-.art-preview img,
+.art-preview img,     
 .art-preview svg {
-    max-width: auto;
+    max-width: 100%;
     max-height: 80%;
     display: block;
     transition: transform 0.35s ease;
@@ -671,11 +671,6 @@ h1 {
     font-style: italic;
     line-height: 1.55;
     animation: blendReveal 0.35s ease-out;
-}
-
-.remedy-card.is-top-match {
-    border-color: currentColor;
-    transform: translateY(-3px);
 }
 
 .remedy-card.is-top-match {

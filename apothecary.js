@@ -74,8 +74,6 @@ function addToCart(remedyId) {
   if (found) found.qty += 1;
   else state.cart.push({ remedy, qty: 1 });
 
-  const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
-  setStatus(`Added ${remedy.name} (${count} in bag).`);
   renderBag();
 }
 
@@ -159,7 +157,7 @@ function renderQuiz() {
   });
   nav.appendChild(resetBtn);
 
-const isFinalStepDone =
+  const isFinalStepDone =
     state.stepIndex === QUIZ_STEPS.length - 1 && Boolean(state.answers[step.id]);
 
   if (isFinalStepDone) {
@@ -193,9 +191,9 @@ function renderCards() {
     return;
   }
 
-const topMatches = getRankedRemedies().slice(0, 4);
+  const topMatches = getRankedRemedies().slice(0, 4);
 
-  topMatches.forEach((remedy, i) => { 
+  topMatches.forEach((remedy, i) => {
     const isTop = hasAnswers && i === 0 && scoreRemedy(remedy) > 0;
     const card = document.createElement('article');
     card.className = isTop ? 'remedy-card remedy-card--top' : 'remedy-card';
@@ -295,7 +293,7 @@ function renderBag(revealedMessage = '') {
     ul.appendChild(li);
   });
 
-const total = document.createElement('p');
+  const total = document.createElement('p');
   total.textContent = `Subtotal: ${CURRENCY} ${subtotal}`;
 
   const checkout = document.createElement('button');
@@ -303,7 +301,7 @@ const total = document.createElement('p');
   checkout.className = 'bag-checkout-btn';
   checkout.textContent = 'Reveal Your Blended Elixir ✦';
 
-checkout.addEventListener('click', () => {
+  checkout.addEventListener('click', () => {
     const items = state.cart.map((x) => `${x.qty}× ${x.remedy.name}`).join(', ');
     const moodText = MOOD_PHRASES[state.answers.mood] || 'your own quiet magic';
     const timeText = TIME_PHRASES[state.answers.time] || 'any hour you choose';
@@ -325,12 +323,11 @@ function renderAll() {
 }
 
 async function init() {
-  //setStatus('Loading remedies…');
   try {
     const res = await fetch('remedies.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.remedies = await res.json();
-    //setStatus(`Loaded ${state.remedies.length} remedies.`);
+    setStatus('Pick your mood, time of day, and scent below to see matched remedies.');
     renderAll();
   } catch (err) {
     setStatus(`Failed to load remedies.json (${err.message}).`);
