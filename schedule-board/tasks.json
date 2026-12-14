@@ -1,0 +1,11 @@
+[
+    {
+        "id": "task-01",
+        "title": "Weekly Vendor Catalog Audit",
+        "category": "Data & Catalog",
+        "day": "Monday",
+        "priority": "Normal",
+        "status": "Pending",
+        "notes": "space for notes"
+    }
+]

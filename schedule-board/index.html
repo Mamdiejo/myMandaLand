@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aladin&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Operations &amp; Schedule Tracker</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="board.css" />
+</head>
+<body>
+ <div class="board-header">
+    <h1>Operations &amp; Schedule Tracker</h1>
+    <p>Filter tasks by day, category, or status-or copy a clean summary</p>
+     <a href="../index.html" class="back-link">&larr; Back to mandaLand</a>
+ </div>
+    <div class="board-wrapper">
+        <!-- Quick Add Task Form -->
+    <form id="add-task-form" class="add-task-form" aria-label="Add a New Task">
+        <input type="text" id="new-title" placeholder="New task title..." required />
+
+        <select id="new-day" aria-label="Day">
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+        </select>
+
+        <select id="new-category" aria-label="Category">
+            <option value="Data & Catalog">Data &amp; Catalog</option>
+            <option value="Scheduling">Scheduling</option>
+            <option value="Client Onboarding">Client Onboarding</option>
+        </select>
+
+        <select id="new-priority" aria-label="Priority">
+            <option value="Normal">Normal Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+
+        <input type="text" id="new-notes" placeholder="Short note or deliverable..." required />
+
+        <button type="submit" class="project-btn">+ Add Task</button>
+    </form>
+
+        <!-- Filter Controls -->
+    <section class="filter-bar" aria-label="Task Filters">
+        <input
+        type="search"
+        id="search-input"
+        placeholder="Search tasks or notes..."
+        aria-label="Search tasks or notes"
+        />
+
+        <select id="day-filter" aria-label="Filter by Day">
+            <option value="all">All Days</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option vlaue="Friday">Friday</option>
+        </select>
+
+        <select id="category-filter" aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+            <option value="Data & Catalog">Data &amp; Catalog</option>
+            <option value="Scheduling">Scheduling</option>
+            <option value="Client Onboarding">Client Onboarding</option>
+        </select>
+
+        <select id="status-filter" aria-label="Filter by Status">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Complete">Complete</option>
+        </select>
+
+        <button type="button" id="copy-summary-btn" class="project-btn">
+            Copy Filtered Summary
+        </button>
+
+    </section>
+
+    <!-- Task Cards Container -->
+     <section class="projects-section">
+        <div id="board-list" class="projects-grid"></div>
+     </section>
+     <button type="button" id="reset-demo-btn" class="back-link">
+        Reset Demo
+     </button>
+    </div>
+ <script src="board.js" defer></script>
+</body>
+</html>
