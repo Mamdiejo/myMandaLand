@@ -43,6 +43,78 @@
             <span>✦</span>
         </div>
 
+                <!-- Parlor Sign & Teacup Pull -->
+        <section id="parlor-sign" class="parlor-section" aria-label="Hanging Parlor Sign and Daily Teacup Pull">
+            <div class="hanger" aria-hidden="true">
+                <span class="nail"></span>
+                <span class="cord cord-left"></span>
+                <span class="cord cord-right"></span>
+            </div>
+
+            <div class="sign-scene">
+                <div class="sign-card" id="signCard" data-frame="brass">
+                    <!-- FRONT: Status Sign -->
+                    <div class="sign-face sign-front">
+                        <span class="eyebrow">Currently</span>
+                        <h2 id="statusText">Steeping ginger tea</h2>
+                        <p id="statusSubline">Do not perceive me until the kettle cools.</p>
+                        <button type="button" class="seal-btn" id="flipToPrompt">
+                            ✦ Flip for Daily Pull
+                        </button>
+                    </div>
+
+                    <!-- BACK: Teacup Prompt -->
+                    <div class="sign-face sign-back">
+                        <span class="eyebrow">Daily Teacup Pull</span>
+                        <h2 id="promptTitle">The Museum Exhibit</h2>
+                        <p id="promptBody">Reorganize one junk drawer like it belongs in a tiny curated museum.</p>
+                        <div class="back-actions">
+                            <button type="button" class="seal-btn" id="newPromptBtn">Pull Another</button>
+                            <button type="button" class="seal-btn" id="pinPromptBtn">Pin for Today</button>
+                            <button type="button" class="seal-btn" id="flipToStatus">Back to Sign</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parlor-controls">
+                <div class="control-row" id="statusPresets" aria-label="Mood presets"></div>
+                <div class="control-row" id="frameToggles" aria-label="Sign frame style">
+                    <button type="button" class="parlor-chip is-active" data-frame="brass">Brass Plaque</button>
+                    <button type="button" class="parlor-chip" data-frame="apothecary">Apothecary Tag</button>
+                    <button type="button" class="parlor-chip" data-frame="chalk">Chalkboard</button>
+                </div>
+
+                <form class="custom-status-form" id="customStatusForm" aria-label="Custom sign message">
+                    <input
+                        type="text"
+                        id="customHeadlineInput"
+                        class="parlor-input"
+                        placeholder="Custom status..."
+                        maxlength="48"
+                        aria-label="Custom status headline"
+                    />
+                    <input
+                        type="text"
+                        id="customSublineInput"
+                        class="parlor-input"
+                        placeholder="Subline (optional)..."
+                        maxlength="80"
+                        aria-label="Custom status subline"
+                    />
+                    <button type="submit" class="parlor-chip">Hang Sign</button>
+                </form>
+
+            </div>
+
+        </section>
+
+        <div class="header-divider section-divider" aria-hidden="true">
+            <span>✦</span>
+        </div>
+
+        
+
         <section id="projects" class="projects-section">
             <h2>In the Cauldron</h2>
             <div class="projects-grid">

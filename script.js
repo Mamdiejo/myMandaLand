@@ -1,101 +1,135 @@
-const themeToggle = document.getElementById("theme-toggle");
-const root = document.documentElement;
+// === PARLOR SIGN & TEACUP PULL ===
+const signCard = document.getElementById('signCard');
+const statusText = document.getElementById('statusText');
+const statusSubline = document.getElementById('statusSubline');
+const promptTitle = document.getElementById('promptTitle');
+const promptBody = document.getElementById('promptBody');
+const statusPresetsEl = document.getElementById('statusPresets');
+const flipToPromptBtn = document.getElementById('flipToPrompt');
+const flipToStatusBtn = document.getElementById('flipToStatus');
+const newPromptBtn = document.getElementById('newPromptBtn');
+const pinPromptBtn = document.getElementById('pinPromptBtn');
+const frameButtons = document.querySelectorAll('#frameToggles .parlor-chip');
+const customStatusForm = document.getElementById('customStatusForm');
+const customHeadlineInput = document.getElementById('customHeadlineInput');
+const customSublineInput = document.getElementById('customSublineInput');
 
-function applyTheme(theme) {
-    if (theme === "mist") {
-        root.setAttribute("data-theme", "mist");
-        themeToggle.textContent = "☾ Dusk";
-        themeToggle.setAttribute("aria-label", "Switch to Twilight Dusk theme");
-    } else {
-        root.removeAttribute("data-theme");
-        themeToggle.textContent = "☀ Dawn";
-        themeToggle.setAttribute("aria-label", "Switch to Morning Mist theme");
-    }
+let parlorPrompts = [];
+let currentPrompt = null;
+
+function showPrompt(prompt) {
+    if (!prompt) return;
+    currentPrompt = prompt;
+    promptTitle.textContent = prompt.title;
+    promptBody.textContent = prompt.body;
+    const pinnedId = localStorage.getItem('mandaland-pinned-prompt');
+    pinPromptBtn.textContent = pinnedId === prompt.id ? 'Pinned ✓' : 'Pin for Today';
 }
 
-//  Load saved theme on page open (defaults to Twilight Dusk)
-const savedTheme = localStorage.getItem("mymandaland-theme");
-applyTheme(savedTheme);
+function applyStatus(status, activeBtn) {
+    statusText.textContent = status.headline;
+    statusSubline.textContent = status.subline;
+    document.querySelectorAll('#statusPresets .parlor-chip').forEach((b) => b.classList.remove('is-active'));
+    if (activeBtn) activeBtn.classList.add('is-active');
+    localStorage.setItem('mandaland-status-id', status.id);
+}
 
-//  Flip themes when the button is clicked
-themeToggle.addEventListener("click", () => {
-    const isMist = root.getAttribute("data-theme") === "mist";
-    const nextTheme = isMist ? "dusk" : "mist";
-    applyTheme(nextTheme);
-    localStorage.setItem("mymandaland-theme", nextTheme);
-});
+async function initParlorSign() {
+    if (!signCard) return;
 
-
-// === CURIOSITY / APOTHECARY SHELF ===
-const bottleButtons = document.querySelectorAll('.bottle-btn');
-const loreLetter = document.getElementById('lore-letter');
-const loreTitle = document.getElementById('lore-title');
-const loreText = document.getElementById('lore-text');
-
-bottleButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        bottleButtons.forEach((btn) => btn.classList.remove('is-active'));
-        button.classList.add('is-active');
-
-        loreLetter.textContent = `Bottle ${button.dataset.letter}`;
-        loreTitle.textContent = button.dataset.title;
-        loreText.textContent = button.dataset.lore;
-    });
-});
-
-// === REMEDIES TOOL ===
-const statusEl = document.getElementById('remedy-builder-status');
-const cardsEl = document.getElementById('remedy-cards');
-let remediesData = [];
-
-function createRemedyCard(remedy, index) {
-    const card = document.createElement('article');
-    card.className = 'remedy-card';
-
-    const heading = document.createElement('h3');
-    heading.textContent = remedy.title || remedy.name || `Remedy ${index + 1}`;
-    card.appendChild(heading);
-
-    const summaryText = remedy.description || remedy.notes || remedy.summary || '';
-    if (summaryText) {
-        const desc = document.createElement('p');
-        desc.textContent = summaryText;
-        card.appendChild(desc);
-    }
-
-    if (Array.isArray(remedy.ingredients) && remedy.ingredients.length > 0) {
-        const list = document.createElement('ul');
-        remedy.ingredients.forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = typeof item === 'string' ? item : (item.name || JSON.stringify(item));
-            list.appendChild(li);
+    // Load saved frame
+    const savedFrame = localStorage.getItem('mandaland-sign-frame') || 'brass';
+    signCard.dataset.frame = savedFrame;
+    frameButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.frame === savedFrame);
+        btn.addEventListener('click', () => {
+            signCard.dataset.frame = btn.dataset.frame;
+            localStorage.setItem('mandaland-sign-frame', btn.dataset.frame);
+            frameButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
         });
-        card.appendChild(list);
+    });
+
+    // Flip buttons
+    flipToPromptBtn.addEventListener('click', () => signCard.classList.add('is-flipped'));
+    flipToStatusBtn.addEventListener('click', () => signCard.classList.remove('is-flipped'));
+
+    // Custom status form
+    if (customStatusForm) {
+        customStatusForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const headline = customHeadlineInput.value.trim();
+            if (!headline) return;
+
+            const subline = customSublineInput.value.trim();
+            const custom = { headline, subline };
+
+            statusText.textContent = custom.headline;
+            statusSubline.textContent = custom.subline;
+            document.querySelectorAll('#statusPresets .parlor-chip').forEach((b) => b.classList.remove('is-active'));
+            localStorage.setItem('mandaland-status-id', 'custom');
+            localStorage.setItem('mandaland-custom-status', JSON.stringify(custom));
+            signCard.classList.remove('is-flipped');
+        });
     }
 
-    return card;
-}
-
-function renderRemedies(items) {
-    cardsEl.replaceChildren();
-    items.forEach((remedy, index) => {
-        cardsEl.appendChild(createRemedyCard(remedy, index));
+    // Pull another prompt
+    newPromptBtn.addEventListener('click', () => {
+        if (parlorPrompts.length === 0) return;
+        let next = parlorPrompts[Math.floor(Math.random() * parlorPrompts.length)];
+        if (parlorPrompts.length > 1 && currentPrompt && next.id === currentPrompt.id) {
+            const idx = parlorPrompts.findIndex((p) => p.id === currentPrompt.id);
+            next = parlorPrompts[(idx + 1) % parlorPrompts.length];
+        }
+        showPrompt(next);
     });
-}
 
-async function loadRemedies() {
+    // Pin prompt for today
+    pinPromptBtn.addEventListener('click', () => {
+        if (!currentPrompt) return;
+        localStorage.setItem('mandaland-pinned-prompt', currentPrompt.id);
+        pinPromptBtn.textContent = 'Pinned ✓';
+    });
+
+    // Fetch parlor.json
     try {
-        const response = await fetch('./remedies.json', { cache: 'no-store' });
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status} (${response.statusText})`);
+        const res = await fetch('./parlor.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // Build status preset chips
+        const savedStatusId = localStorage.getItem('mandaland-status-id');
+        data.statuses.forEach((status, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'parlor-chip';
+            btn.textContent = status.label;
+            btn.addEventListener('click', () => applyStatus(status, btn));
+            statusPresetsEl.appendChild(btn);
+
+            if (status.id === savedStatusId || (!savedStatusId && i === 0)) {
+                applyStatus(status, btn);
+            }
+        });
+
+        // Restore saved custom status on reload
+        if (savedStatusId === 'custom') {
+            const savedCustom = JSON.parse(localStorage.getItem('mandaland-custom-status') || 'null');
+            if (savedCustom && savedCustom.headline) {
+                statusText.textContent = savedCustom.headline;
+                statusSubline.textContent = savedCustom.subline || '';
+                if (customHeadlineInput) customHeadlineInput.value = savedCustom.headline;
+                if (customSublineInput) customSublineInput.value = savedCustom.subline || '';
+            }
         }
 
-        const data = await response.json();
-        remediesData = Array.isArray(data) ? data : (data.remedies ?? []);
+        // Load prompts
+        parlorPrompts = data.prompts || [];
+        const pinnedId = localStorage.getItem('mandaland-pinned-prompt');
+        const pinned = parlorPrompts.find((p) => p.id === pinnedId);
+        showPrompt(pinned || parlorPrompts[0]);
     } catch (err) {
-        statusEl.textContent = `Could not load remedies.json: ${err.message}`;
-        console.error(err);
+        console.error('Could not load parlor.json:', err);
     }
 }
 
-loadRemedies();
+initParlorSign();

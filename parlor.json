@@ -1,0 +1,50 @@
+{
+  "statuses": [
+    {
+      "id": "tea",
+      "label": "Steeping Tea",
+      "headline": "Steeping ginger tea",
+      "subline": "Do not perceive me until the kettle cools."
+    },
+    {
+      "id": "css",
+      "label": "Deep in CSS",
+      "headline": "Wrestling a flexbox",
+      "subline": "Send snacks and clean media queries."
+    },
+    {
+      "id": "cats",
+      "label": "Cat Supervision",
+      "headline": "Closed for cat supervision",
+      "subline": "My keyboard has been claimed."
+    },
+    {
+      "id": "dragonflies",
+      "label": "Outdoors",
+      "headline": "Out chasing dragonflies",
+      "subline": "Back whenever the breeze dies down."
+    }
+  ],
+  "prompts": [
+    {
+      "id": "museum",
+      "title": "The Museum Exhibit",
+      "body": "Reorganize one junk drawer like it belongs in a tiny curated museum."
+    },
+    {
+      "id": "mug",
+      "title": "Mug Portrait",
+      "body": "Sketch or photograph the weirdest mug you own from its most dramatic angle."
+    },
+    {
+      "id": "porch-song",
+      "title": "Rainy Porch Soundtrack",
+      "body": "Pick one song that feels like sitting on a porch while a summer storm rolls in."
+    },
+    {
+      "id": "tiny-win",
+      "title": "Zero-Effort Magic",
+      "body": "Cross one silly, 2-minute task off your list and celebrate like you slayed a dragon."
+    }
+  ]
+}

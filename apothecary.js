@@ -51,7 +51,7 @@ let quizEl = null;
 let bagEl = null;
 
 function setStatus(msg) {
-  if (statusEl) statusEl.textContent = msg;
+  if (remedyStatusEl) remedyStatusEl.textContent = msg;
 }
 
 function scoreRemedy(remedy) {
@@ -178,8 +178,8 @@ function renderQuiz() {
 }
 
 function renderCards() {
-  if (!cardsEl) return;
-  cardsEl.innerHTML = '';
+  if (!remedyCardsEl) return;
+  remedyCardsEl.innerHTML = '';
 
   const hasAnswers = Object.values(state.answers).some(Boolean);
 
@@ -226,7 +226,7 @@ function renderCards() {
     btn.addEventListener('click', () => addToCart(remedy.id));
 
     card.append(img, h3, meta, desc, list, btn);
-    cardsEl.appendChild(card);
+    remedyCardsEl.appendChild(card);
   });
 }
 

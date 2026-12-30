@@ -874,6 +874,225 @@ h1 {
     border-color: rgba(158, 78, 51, 0.35);
 }
 
+/*=== PARLOR SIGN & TEACUP PULL ===*/
+.parlor-section {
+    max-width: 680px;
+    margin: 0 auto 4.5rem auto;
+    padding: 0 1.25rem;
+    text-align: center;
+}
+
+.hanger {
+    position: relative;
+    width: 240px;
+    height: 44px;
+    margin: 0 auto;
+}
+
+.nail {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--buttercream);
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px rgba(233, 203, 112, 0.5);
+}
+
+.cord {
+    position: absolute;
+    top: 5px;
+    width: 120px;
+    height: 2px;
+    background: var(--slate-blue);
+    transform-origin: top center;
+}
+
+.cord-left { left: 0; transform: rotate(-20deg); }
+.cord-right { right: 0; transform: rotate(20deg); }
+
+.sign-scene {
+    perspective: 1000px;
+    width: min(92vw, 460px);
+    height: 265px;
+    margin: 0 auto;
+}
+
+.sign-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sign-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.sign-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0.65rem;
+    box-sizing: border-box;
+    box-shadow: 0 12px 30px rgba(15, 18, 36, 0.45);
+}
+
+.sign-back {
+    transform: rotateY(180deg);
+}
+
+.sign-face .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.sign-face h2 {
+    font-family: var(--font-title);
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.sign-face p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 0.35rem 0;
+    max-width: 34ch;
+}
+
+/* Frame Styles */
+.sign-card[data-frame="brass"] .sign-face {
+    background-color: rgba(109, 127, 153, 0.16);
+    border: 3px double var(--buttercream);
+    color: var(--pale-lilac);
+}
+
+.sign-card[data-frame="brass"] h2,
+.sign-card[data-frame="brass"] .eyebrow {
+    color: var(--buttercream);
+}
+
+.sign-card[data-frame="apothecary"] .sign-face {
+    background-color: #e9e0cf;
+    border: 2px solid #5c4b3b;
+    color: #2f261e;
+}
+
+.sign-card[data-frame="chalk"] .sign-face {
+    background-color: #252b2a;
+    border: 5px solid #6b5344;
+    color: #f1f0eb;
+}
+
+[data-theme="mist"] .sign-card[data-frame="brass"] .sign-face {
+    background-color: rgba(201, 130, 118, 0.28);
+    box-shadow: 0 10px 26px rgba(94, 62, 52, 0.16);
+}
+
+.back-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.seal-btn,
+.parlor-chip {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.seal-btn:hover,
+.parlor-chip:hover,
+.parlor-chip.is-active {
+    border-color: var(--buttercream);
+    transform: translateY(-1px);
+}
+
+.parlor-controls {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.control-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.parlor-chip {
+    color: var(--pale-lilac);
+    background-color: rgba(109, 127, 153, 0.14);
+    border-color: rgba(157, 148, 184, 0.35);
+}
+
+.parlor-chip.is-active {
+    color: var(--buttercream);
+    background-color: rgba(233, 203, 112, 0.14);
+}
+
+.custom-status-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.parlor-input {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(157, 148, 184, 0.35);
+    background-color: rgba(109, 127, 153, 0.12);
+    color: var(--pale-lilac);
+    min-width: 170px;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.parlor-input::placeholder {
+    color: var(--lavender);
+    opacity: 0.8;
+}
+
+.parlor-input:focus {
+    border-color: var(--buttercream);
+    background-color: rgba(233, 203, 112, 0.08);
+}
+
+[data-theme="mist"] .parlor-input {
+    background-color: rgba(201, 130, 118, 0.18);
+    border-color: rgba(158, 78, 51, 0.35);
+}
+
 footer {
     color: var(--lavender);
     text-align: center;
