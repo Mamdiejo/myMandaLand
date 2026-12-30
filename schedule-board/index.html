@@ -14,12 +14,13 @@
     <link rel="stylesheet" href="board.css" />
 </head>
 <body>
+<div class="board-wrapper">
  <div class="board-header">
     <h1>Operations &amp; Schedule Tracker</h1>
-    <p>Filter tasks by day, category, or status-or copy a clean summary</p>
+    <p>Add tasks to test it out, filter by day, category, or status, or copy a clean summary anytime.</p>
      <a href="../index.html" class="back-link">&larr; Back to mandaLand</a>
  </div>
-    <div class="board-wrapper">
+        <section class="controls-panel">
         <!-- Quick Add Task Form -->
     <form id="add-task-form" class="add-task-form" aria-label="Add a New Task">
         <input type="text" id="new-title" placeholder="New task title..." required />
@@ -33,13 +34,17 @@
         </select>
 
         <select id="new-category" aria-label="Category">
+            <option value="" disabled selected>Choose category...</option>
             <option value="Data & Catalog">Data &amp; Catalog</option>
             <option value="Scheduling">Scheduling</option>
             <option value="Client Onboarding">Client Onboarding</option>
+            <option value="QA & Review">QA & Review</option>
+            <option value="Content & Web">Content & Web</option>
         </select>
 
         <select id="new-priority" aria-label="Priority">
-            <option value="Normal">Normal Priority</option>
+            <option value="Low">Low Priority</option>
+            <option value="Normal" selected>Normal Priority</option>
             <option value="High">High Priority</option>
         </select>
 
@@ -63,7 +68,7 @@
             <option value="Tuesday">Tuesday</option>
             <option value="Wednesday">Wednesday</option>
             <option value="Thursday">Thursday</option>
-            <option vlaue="Friday">Friday</option>
+            <option value="Friday">Friday</option>
         </select>
 
         <select id="category-filter" aria-label="Filter by Category">
@@ -71,6 +76,8 @@
             <option value="Data & Catalog">Data &amp; Catalog</option>
             <option value="Scheduling">Scheduling</option>
             <option value="Client Onboarding">Client Onboarding</option>
+            <option value="QA & Review">QA & Review</option>
+            <option value="Content & Web">Content & Web</option>
         </select>
 
         <select id="status-filter" aria-label="Filter by Status">
@@ -85,7 +92,7 @@
         </button>
 
     </section>
-
+    </section>
     <!-- Task Cards Container -->
      <section class="projects-section">
         <div id="board-list" class="projects-grid"></div>
