@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team | Onboarding Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="team">
+    <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">Onboarding Portal</span>
+        <span class="badge-concept">Concept Project</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="resources.html">Resources</a>
+        <a href="team.html" class="is-active" aria-current="page">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">People &amp; Contacts</p>
+      <h1>Team Directory</h1>
+      <p class="subtitle">Find who to reach out to by department and time zone.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Filter team by department">
+      <div id="team-filters" class="filter-group">
+        <!-- Department buttons injected by app.js -->
+      </div>
+    </section>
+
+    <section id="team-container" class="card-grid">
+      <p class="muted">Loading team…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Onboarding Portal — Concept Project (HTML, CSS, JS &amp; JSON)</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

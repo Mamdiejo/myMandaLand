@@ -1,0 +1,177 @@
+{
+  "company": "Onboarding Portal",
+  "tasks": [
+    {
+      "id": "day1-email",
+      "group": "Day 1 Setup",
+      "title": "Activate work email and two-factor authentication",
+      "due": "Day 1",
+      "department": "All",
+      "estimate": "15 min"
+    },
+    {
+      "id": "day1-profile",
+      "group": "Day 1 Setup",
+      "title": "Update your team profile photo, bio, and time zone",
+      "due": "Day 1",
+      "department": "All",
+      "estimate": "10 min"
+    },
+    {
+      "id": "day1-handbook",
+      "group": "Day 1 Setup",
+      "title": "Skim the Employee Handbook and communication norms",
+      "due": "Day 1",
+      "department": "All",
+      "estimate": "25 min"
+    },
+    {
+      "id": "tools-calendar",
+      "group": "Tools & Access",
+      "title": "Set working hours and booking links in your calendar",
+      "due": "Day 2",
+      "department": "Operations",
+      "estimate": "15 min"
+    },
+    {
+      "id": "tools-drive",
+      "group": "Tools & Access",
+      "title": "Bookmark the shared Drives, templates, and tracker folder",
+      "due": "Day 2",
+      "department": "Operations",
+      "estimate": "10 min"
+    },
+    {
+      "id": "tools-figma",
+      "group": "Tools & Access",
+      "title": "Request view access to the brand assets and style guide",
+      "due": "Day 2",
+      "department": "Content",
+      "estimate": "10 min"
+    },
+    {
+      "id": "team-manager",
+      "group": "Team Intros",
+      "title": "Confirm your 30-minute kickoff 1:1 with your manager",
+      "due": "Day 3",
+      "department": "All",
+      "estimate": "30 min"
+    },
+    {
+      "id": "team-buddy",
+      "group": "Team Intros",
+      "title": "Schedule a casual coffee or tea chat with your onboarding buddy",
+      "due": "Day 4",
+      "department": "All",
+      "estimate": "20 min"
+    },
+    {
+      "id": "team-wrapup",
+      "group": "Team Intros",
+      "title": "Post your Week 1 takeaway and open questions in the team channel",
+      "due": "Day 5",
+      "department": "All",
+      "estimate": "10 min"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-handbook",
+      "category": "Handbook",
+      "title": "Remote Work & Communication Guide",
+      "description": "How we use async updates, response expectations, and meeting-free blocks.",
+      "url": "#"
+    },
+    {
+      "id": "res-pto",
+      "category": "Handbook",
+      "title": "Time Off & Holiday Calendar",
+      "description": "Overview of company holidays, floating days, and how to submit requests.",
+      "url": "#"
+    },
+    {
+      "id": "res-sop",
+      "category": "Operations",
+      "title": "Weekly Operations Checklist Template",
+      "description": "Reusable SOP for tracking recurring deliverables, owners, and status updates.",
+      "url": "#"
+    },
+    {
+      "id": "res-expense",
+      "category": "Operations",
+      "title": "Home Office & Equipment Policy",
+      "description": "Reimbursement steps for monitors, ergonomic gear, and software licenses.",
+      "url": "#"
+    },
+    {
+      "id": "res-style",
+      "category": "Content",
+      "title": "Brand Voice & Formatting Guide",
+      "description": "House rules for clear headings, plain language, and accessible alt text.",
+      "url": "#"
+    },
+    {
+      "id": "res-it",
+      "category": "Tools",
+      "title": "IT Helpdesk & Access Requests",
+      "description": "Where to request password resets, new app seats, or security support.",
+      "url": "#"
+    }
+  ],
+  "team": [
+    {
+      "id": "tm-elena",
+      "name": "Elena Martinez",
+      "role": "Operations Lead",
+      "department": "Operations",
+      "timezone": "EST (UTC-5)",
+      "email": "elena.martinez@example.com",
+      "focus": "Schedules, vendor coordination, and weekly sprint planning."
+    },
+    {
+      "id": "tm-marcus",
+      "name": "Marcus Vance",
+      "role": "Project Coordinator",
+      "department": "Operations",
+      "timezone": "CST (UTC-6)",
+      "email": "marcus.vance@example.com",
+      "focus": "Task trackers, cross-team handoffs, and reporting templates."
+    },
+    {
+      "id": "tm-priya",
+      "name": "Priya Patel",
+      "role": "Web Content Manager",
+      "department": "Content",
+      "timezone": "EST (UTC-5)",
+      "email": "priya.patel@example.com",
+      "focus": "Documentation updates, style guides, and content publishing."
+    },
+    {
+      "id": "tm-jordan",
+      "name": "Jordan Kim",
+      "role": "IT & Systems Specialist",
+      "department": "IT Support",
+      "timezone": "PST (UTC-8)",
+      "email": "jordan.kim@example.com",
+      "focus": "Account provisioning, security setup, and tool troubleshooting."
+    },
+    {
+      "id": "tm-hannah",
+      "name": "Hannah Brooks",
+      "role": "People Operations",
+      "department": "People",
+      "timezone": "EST (UTC-5)",
+      "email": "hannah.brooks@example.com",
+      "focus": "Onboarding buddy matching, benefits, and payroll questions."
+    },
+    {
+      "id": "tm-devon",
+      "name": "Devon Reed",
+      "role": "Technical Writer",
+      "department": "Content",
+      "timezone": "MST (UTC-7)",
+      "email": "devon.reed@example.com",
+      "focus": "Internal playbooks, FAQs, and process walkthroughs."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Onboarding Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="resources">
+    <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">Onboarding Portal</span>
+        <span class="badge-concept">Concept Project</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="resources.html" class="is-active" aria-current="page">Resources</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Reference Hub</p>
+      <h1>Resources &amp; Docs</h1>
+      <p class="subtitle">Search handbooks, setup guides, and tool links in one place.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filter resources">
+      <input
+        type="search"
+        id="resource-search"
+        class="search-input"
+        placeholder="Search resources…"
+        aria-label="Search resources"
+      />
+      <div id="resource-filters" class="filter-group">
+        <!-- Category buttons injected by app.js -->
+      </div>
+    </section>
+
+    <section id="resources-container" class="card-grid">
+      <p class="muted">Loading resources…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Onboarding Portal — Concept Project (HTML, CSS, JS &amp; JSON)</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

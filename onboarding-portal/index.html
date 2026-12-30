@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Onboarding Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+   <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">Onboarding Portal</span>
+        <span class="badge-concept">Concept Project</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="is-active" aria-current="page">Dashboard</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="resources.html">Resources</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Week 1 Launchpad</p>
+      <h1>Welcome aboard!</h1>
+      <p class="subtitle">Track your first-week tasks, grab key docs, and meet the team.</p>
+    </section>
+
+    <section class="card progress-card" aria-labelledby="progress-heading">
+      <div class="progress-header">
+        <h2 id="progress-heading">Overall Progress</h2>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p id="progress-summary" class="muted">Loading tasks…</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card">
+        <h2>Next Up</h2>
+        <div id="next-task-container">
+          <p class="muted">Finding your next task…</p>
+        </div>
+        <a href="checklist.html" class="btn btn-primary">Open Checklist</a>
+      </article>
+
+      <article class="card">
+        <h2>Quick Links</h2>
+        <ul class="quick-links">
+          <li><a href="checklist.html">First-Week Checklist</a></li>
+          <li><a href="resources.html">Handbooks &amp; Resources</a></li>
+          <li><a href="team.html">Meet the Team</a></li>
+        </ul>
+        <button type="button" id="reset-progress-btn" class="btn btn-secondary">Reset Demo Progress</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Onboarding Portal — Concept Project (HTML, CSS, JS &amp; JSON)</p>
+  </footer>
+
+  <script src="app.js" defer></script> 
+</body>
+</html>

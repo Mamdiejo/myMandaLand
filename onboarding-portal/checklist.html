@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist | Onboarding Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="checklist">
+    <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">Onboarding Portal</span>
+        <span class="badge-concept">Concept Project</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="checklist.html" class="is-active" aria-current="page">Checklist</a>
+        <a href="resources.html">Resources</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Week 1 Tasks</p>
+      <h1>First-Week Checklist</h1>
+      <p class="subtitle">Check off items as you go—your progress saves automatically in your browser.</p>
+    </section>
+
+    <p id="checklist-progress" class="muted" aria-live="polite"></p>
+
+    <section class="toolbar" aria-label="Filter checklist">
+      <div id="checklist-filters" class="filter-group">
+        <!-- Buttons injected by app.js -->
+      </div>
+      <button type="button" id="reset-progress-btn" class="btn btn-secondary">Reset Progress</button>
+    </section>
+
+    <section id="checklist-container" class="checklist-sections">
+      <p class="muted">Loading checklist…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Onboarding Portal — Concept Project (HTML, CSS, JS &amp; JSON)</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
